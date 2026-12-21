@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocobelle — A Little Cup Of Happiness | Saharsa, Bihar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & EMBEDDED CSS (NO EXTERNAL FAILURE)
+    ========================================================== */
+    :root {
+      --choco-deep: #24140c;
+      --choco: #3b2418;
+      --choco-soft: #573625;
+      --cream: #fff7ed;
+      --cream-warm: #f6eadc;
+      --blush: #e8b7b7;
+      --blush-soft: #f9e6e6;
+      --gold: #c8a46a;
+      --gold-light: #e6cb9b;
+      --gold-dark: #9b773f;
+      --ink: #2b1a12;
+      --muted: #6f5a4f;
+      --surface: #ffffff;
+      --border: rgba(59, 36, 24, 0.14);
+      --border-gold: rgba(200, 164, 106, 0.36);
+      --success-bg: #dcfce7;
+      --success-ink: #166534;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-ink: #991b1b;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-soft: 0 6px 20px rgba(36, 20, 12, 0.06);
+      --shadow-card: 0 12px 32px rgba(36, 20, 12, 0.09);
+      --shadow-elev: 0 22px 54px rgba(20, 10, 5, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      max-width: 100%;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================
+       HEADER & NAVIGATION
+    ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(36, 20, 12, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200, 164, 106, 0.28);
+      color: var(--cream);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--choco-deep);
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.1;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 247, 237, 0.86);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--choco-deep);
+    }
+
+    .btn-primary {
+      background: var(--choco);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover {
+      background: var(--choco-soft);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--choco);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft {
+      background: var(--cream-warm);
+      color: var(--choco);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+    }
+
+    .btn-success {
+      background: var(--success-bg);
+      color: var(--success-ink);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* =========================================================
+       HERO & STOREFRONT SECTIONS
+    ========================================================== */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(232, 183, 183, 0.24), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(200, 164, 106, 0.22), transparent 45%),
+        linear-gradient(160deg, var(--choco-deep) 0%, var(--choco) 100%);
+      color: var(--cream);
+      padding: 52px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1.3fr 0.9fr;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(200, 164, 106, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(200, 164, 106, 0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      margin-top: 14px;
+      color: var(--cream);
+    }
+
+    .hero p {
+      margin: 14px 0 0;
+      color: rgba(255, 247, 237, 0.84);
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, rgba(255, 247, 237, 0.11), rgba(232, 183, 183, 0.08));
+      border: 1px solid rgba(200, 164, 106, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-elev);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .hero-stat {
+      background: rgba(20, 10, 5, 0.35);
+      border: 1px solid rgba(200, 164, 106, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 20px;
+      color: var(--gold-light);
+    }
+
+    .hero-stat span {
+      font-size: 12px;
+      color: rgba(255, 247, 237, 0.78);
+    }
+
+    .section {
+      padding: 54px 0;
+    }
+
+    .section-alt {
+      background: var(--cream-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      color: var(--choco);
+      margin-top: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 8px 0 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .product-media {
+      position: relative;
+      height: 220px;
+      background: linear-gradient(135deg, var(--choco-deep), var(--choco-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--blush-soft);
+      color: var(--choco-deep);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .product-size {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--choco-deep);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .loyalty-box {
+      background: linear-gradient(145deg, var(--choco-deep), var(--choco));
+      color: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-elev);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      border: 1px solid rgba(200, 164, 106, 0.35);
+    }
+
+    @media (min-width: 820px) {
+      .loyalty-box {
+        grid-template-columns: 1fr 1fr;
+        padding: 32px;
+      }
+    }
+
+    .stamps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .stamp {
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      border: 1px dashed rgba(230, 203, 155, 0.45);
+      color: rgba(255, 247, 237, 0.65);
+    }
+
+    .stamp.done {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--choco-deep);
+      border-style: solid;
+    }
+
+    /* =========================================================
+       FORMS
+    ========================================================== */
+    .field {
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--choco);
+    }
+
+    .loyalty-box .field label {
+      color: var(--gold-light);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(200, 164, 106, 0.22);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 78px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* =========================================================
+       OWNER COMMAND STUDIO (RESTOPÓS-INSPIRED SHELL)
+    ========================================================== */
+    .owner-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .owner-shell {
+        flex-direction: row;
+      }
+    }
+
+    .owner-sidebar {
+      display: none;
+      width: 256px;
+      flex-shrink: 0;
+      background: var(--choco-deep);
+      color: var(--cream);
+      padding: 20px 14px;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(200, 164, 106, 0.25);
+    }
+
+    @media (min-width: 900px) {
+      .owner-sidebar {
+        display: flex;
+      }
+    }
+
+    .owner-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: rgba(255, 247, 237, 0.82);
+      border: none;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .owner-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .owner-nav-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--choco-deep);
+      font-weight: 800;
+    }
+
+    .owner-main {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      padding: 16px 16px 88px;
+    }
+
+    @media (min-width: 900px) {
+      .owner-main {
+        padding: 24px 28px 36px;
+      }
+    }
+
+    .owner-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mobile-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .mobile-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-tabs {
+        display: none;
+      }
+    }
+
+    .mobile-tab-btn {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--choco);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--choco);
+      color: var(--cream);
+      border-color: var(--choco);
+    }
+
+    .owner-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 65;
+      background: var(--choco-deep);
+      border-top: 1px solid rgba(200, 164, 106, 0.3);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+    }
+
+    @media (min-width: 900px) {
+      .owner-bottom-nav {
+        display: none;
+      }
+    }
+
+    .owner-bottom-nav button {
+      background: none;
+      border: none;
+      color: rgba(255, 247, 237, 0.78);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .owner-bottom-nav button.active {
+      background: rgba(200, 164, 106, 0.22);
+      color: var(--gold-light);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .kpi-card span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .kpi-card strong {
+      font-size: 22px;
+      color: var(--choco);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-ok { background: var(--success-bg); color: var(--success-ink); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-muted { background: #ece6df; color: #574940; }
+
+    /* =========================================================
+       MODALS & TOAST
+    ========================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 10, 5, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-elev);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--cream-warm);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .preview-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      background: var(--choco);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 100;
+      background: var(--choco-deep);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-elev);
+      max-width: 360px;
+    }
+
+    .site-footer {
+      background: var(--choco-deep);
+      color: rgba(255, 247, 237, 0.82);
+      padding: 32px 0;
+      font-size: 13px;
+      border-top: 1px solid rgba(200, 164, 106, 0.28);
+    }
+
+    .list-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       STOREFRONT HEADER
+  ========================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link">
+        <div class="brand-badge">CB</div>
+        <div style="min-width:0;">
+          <div class="brand-name" id="hdr-store-name">Cocobelle</div>
+          <div class="brand-tag" id="hdr-tagline">A Little Cup Of Happiness • Saharsa, Bihar</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#desserts">Desserts</a>
+        <a href="#loyalty">My Visits</a>
+        <a href="#offers">Offers</a>
+        <a href="#lucky">Lucky Winner</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#store-details">Store Details</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-gold btn-sm" onclick="openOwnerLoginModal()">Owner Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       STOREFRONT MAIN
+  ========================================================== -->
+  <main id="storefront-view">
+    <!-- 1. HOME HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Saharsa, Bihar • Fresh 200 ml Tubs</span>
+          <h1>A Little Cup Of Happiness</h1>
+          <p>
+            Indulge in rich, fudgy chocolate brownie tubs crafted fresh for Saharsa. Track your 10-visit
+            loyalty card, unlock surprise gifts, and enjoy daily store offers.
+          </p>
+          <div class="hero-cta">
+            <a href="#desserts" class="btn btn-gold">Explore ₹99 Tubs</a>
+            <a href="#loyalty" class="btn btn-outline">Check My Visits</a>
+          </div>
+        </div>
+
+        <!-- Privilege Club Card -->
+        <div class="hero-card">
+          <div style="font-size:12px;color:var(--gold-light);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">
+            Privilege Club
+          </div>
+          <div class="font-display" style="font-size:26px;margin-top:4px;color:var(--cream);">10 Visits = Surprise Gift</div>
+          <p style="font-size:13.5px;margin-top:8px;color:rgba(255,247,237,0.9);">
+            Every spoonful is baked fresh to brighten your day — collect 1 stamp a day and unlock a sweet surprise on your 10th visit.
+          </p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>₹99</strong>
+              <span>Per 200 ml Tub</span>
+            </div>
+            <div class="hero-stat">
+              <strong>₹198</strong>
+              <span>Friends Combo (2 Tubs)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DESSERTS -->
+    <section id="desserts" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill" style="background:var(--blush-soft);color:var(--choco-deep);border-color:rgba(59,36,24,0.12);">Signature Menu</span>
+          <h2>200 ml Brownie Tubs</h2>
+          <p>Both signature tubs are ₹99 each. Update photos and details anytime inside Owner Command Studio.</p>
+        </div>
+        <div id="storefront-desserts-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 3. MY VISITS / LOYALTY CARD -->
+    <section id="loyalty" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill" style="background:var(--surface);color:var(--gold-dark);">10-Visit Reward</span>
+          <h2>My Private Loyalty Card</h2>
+          <p>Enter your 10-digit registered mobile number to check stamps and Surprise Gift eligibility.</p>
+        </div>
+        <div class="loyalty-box">
+          <div>
+            <form onsubmit="lookupLoyaltyCard(event)">
+              <div class="field">
+                <label for="loyalty-phone-input">Registered Mobile Number</label>
+                <input id="loyalty-phone-input" type="tel" maxlength="10" pattern="[0-9]{10}" required
+                  placeholder="Enter 10-digit mobile number" class="input" />
+              </div>
+              <button type="submit" class="btn btn-gold btn-full">View My Loyalty Card</button>
+            </form>
+            <p style="font-size:12px;color:rgba(255,247,237,0.75);margin-top:12px;">
+              Your 10-digit number is strictly private and never displayed publicly.
+            </p>
+          </div>
+          <div id="loyalty-card-result" style="background:rgba(255,247,237,0.08);border:1px solid rgba(200,164,106,0.3);border-radius:18px;padding:20px;">
+            <div style="font-size:12px;color:var(--gold-light);font-weight:700;">PRIVATE CUSTOMER CARD</div>
+            <div class="font-display" style="font-size:22px;margin-top:4px;">0 / 10 Stamps</div>
+            <p style="font-size:13px;color:rgba(255,247,237,0.78);margin-top:6px;">
+              Lookup your mobile number to view your current cycle, lifetime visits, and claimed gifts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STORE OFFERS & 5. LUCKY WINNER -->
+    <section id="offers" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill" style="background:var(--cream-warm);color:var(--gold-dark);">Store Exclusives</span>
+          <h2>Offers &amp; Daily Lucky Winner</h2>
+          <p>Friends Combo at ₹198, Come Back Offer, and today’s Lucky Customer announcement.</p>
+        </div>
+        <div class="grid-3" id="storefront-offers-grid"></div>
+
+        <div id="lucky" class="card" style="margin-top:24px;background:linear-gradient(135deg,var(--choco-deep),var(--choco));color:var(--cream);">
+          <div class="card-body" style="text-align:center;padding:30px 20px;">
+            <span class="pill">Daily Lucky Winner</span>
+            <div class="font-display" id="lucky-winner-name" style="font-size:28px;margin-top:12px;color:var(--gold-light);">
+              Not announced yet
+            </div>
+            <p id="lucky-winner-prize" style="margin:6px 0 0;color:rgba(255,247,237,0.84);font-size:14px;">
+              Visit Cocobelle in Saharsa today to enter the daily draw!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER REVIEWS -->
+    <section id="reviews" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill" style="background:var(--surface);color:var(--gold-dark);">Guest Love</span>
+          <h2>Customer Reviews</h2>
+          <p>Reviews go to Owner Command Studio for approval before appearing publicly.</p>
+        </div>
+        <div class="grid-2" style="align-items:start;">
+          <div id="storefront-reviews-list"></div>
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:20px;color:var(--choco);margin-bottom:4px;">Share Your Experience</h3>
+              <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">No mobile number required.</p>
+              <form onsubmit="submitCustomerReview(event)">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="rev-name">Your Name</label>
+                    <input id="rev-name" type="text" required placeholder="e.g. Priya Kumari" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="rev-rating">Rating</label>
+                    <select id="rev-rating" class="select">
+                      <option value="5">★★★★★ (5/5)</option>
+                      <option value="4">★★★★☆ (4/5)</option>
+                      <option value="3">★★★☆☆ (3/5)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="rev-message">Feedback Message</label>
+                  <textarea id="rev-message" required placeholder="How was your Brownie Tub?" class="textarea"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Submit for Approval</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STORE DETAILS & SOCIALS -->
+    <section id="store-details" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill" style="background:var(--blush-soft);color:var(--choco-deep);border-color:rgba(59,36,24,0.12);">Visit Cocobelle</span>
+          <h2>Store Details &amp; Socials</h2>
+          <p>Drop by for fresh 200 ml brownie tubs or connect with us on social media.</p>
+        </div>
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:20px;color:var(--choco);margin-bottom:12px;">Store Information</h3>
+              <div style="font-size:14px;color:var(--muted);display:grid;gap:9px;">
+                <div><strong style="color:var(--choco);">Location:</strong> <span id="det-location">Saharsa, Bihar</span></div>
+                <div><strong style="color:var(--choco);">Address / Landmark:</strong> <span id="det-address">Near Station Road, Saharsa, Bihar</span></div>
+                <div><strong style="color:var(--choco);">Hours:</strong> <span id="det-hours">11:00 AM – 9:30 PM</span></div>
+                <div><strong style="color:var(--choco);">Phone / WhatsApp:</strong> <span id="det-phone">Not set</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:20px;color:var(--choco);margin-bottom:10px;">Follow Cocobelle</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">
+                Fresh brownie tub batches, daily lucky winner announcements, and Saharsa combo offers.
+              </p>
+              <div id="store-social-links" class="action-group"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;">
+      <div>
+        <strong style="color:var(--gold-light);font-size:15px;" id="ftr-store-name">Cocobelle</strong> — <span id="ftr-location">Saharsa, Bihar</span>
+        <div style="font-size:12px;color:rgba(255,247,237,0.72);margin-top:3px;">
+          <span id="ftr-address">Near Station Road, Saharsa, Bihar</span><span id="ftr-phone"></span>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <div id="ftr-social-links" class="action-group"></div>
+        <div id="ftr-hours" style="color:var(--gold-light);font-weight:600;">11:00 AM – 9:30 PM</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       OWNER COMMAND STUDIO (PIN-PROTECTED, AUTO-LOCK ON EXIT)
+  ========================================================== -->
+  <div id="owner-studio" class="owner-shell hidden" role="dialog" aria-label="Owner Command Studio">
+    <aside class="owner-sidebar">
+      <div>
+        <div style="padding:4px 8px 16px;border-bottom:1px solid rgba(200,164,106,0.22);margin-bottom:12px;">
+          <div class="font-display" style="font-size:18px;color:var(--gold-light);">Owner Studio</div>
+          <div style="font-size:11px;color:rgba(255,247,237,0.68);">Cocobelle • Saharsa, Bihar</div>
+        </div>
+        <button class="owner-nav-btn active" data-tab="dashboard" onclick="switchOwnerTab('dashboard')">Dashboard</button>
+        <button class="owner-nav-btn" data-tab="customers" onclick="switchOwnerTab('customers')">Customers &amp; Visits</button>
+        <button class="owner-nav-btn" data-tab="products" onclick="switchOwnerTab('products')">Products / Desserts</button>
+        <button class="owner-nav-btn" data-tab="sales" onclick="switchOwnerTab('sales')">Sales &amp; Profit</button>
+        <button class="owner-nav-btn" data-tab="stock" onclick="switchOwnerTab('stock')">Stock Management</button>
+        <button class="owner-nav-btn" data-tab="reviews" onclick="switchOwnerTab('reviews')">Winner &amp; Reviews</button>
+        <button class="owner-nav-btn" data-tab="settings" onclick="switchOwnerTab('settings')">Settings &amp; Reset</button>
+      </div>
+      <button class="btn btn-danger btn-full" onclick="lockAndExitOwnerStudio()">Lock &amp; Exit</button>
+    </aside>
+
+    <div class="owner-main">
+      <div class="owner-topbar">
+        <div>
+          <h2 id="owner-tab-title" style="font-size:22px;color:var(--choco);">Dashboard</h2>
+          <div id="owner-tab-sub" style="font-size:12px;color:var(--muted);">Clean local store operations</div>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Product</button>
+          <button class="btn btn-danger btn-sm" onclick="lockAndExitOwnerStudio()">Lock &amp; Exit</button>
+        </div>
+      </div>
+
+      <div class="mobile-tabs" aria-label="Owner Sections">
+        <button class="mobile-tab-btn active" data-tab="dashboard" onclick="switchOwnerTab('dashboard')">Dashboard</button>
+        <button class="mobile-tab-btn" data-tab="customers" onclick="switchOwnerTab('customers')">Customers</button>
+        <button class="mobile-tab-btn" data-tab="products" onclick="switchOwnerTab('products')">Products</button>
+        <button class="mobile-tab-btn" data-tab="sales" onclick="switchOwnerTab('sales')">Sales</button>
+        <button class="mobile-tab-btn" data-tab="stock" onclick="switchOwnerTab('stock')">Stock</button>
+        <button class="mobile-tab-btn" data-tab="reviews" onclick="switchOwnerTab('reviews')">Winner &amp; Reviews</button>
+        <button class="mobile-tab-btn" data-tab="settings" onclick="switchOwnerTab('settings')">Settings</button>
+      </div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="owner-panel">
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>Total Customers</span><strong id="kpi-customers">0</strong></div>
+          <div class="kpi-card"><span>Tubs Sold</span><strong id="kpi-tubs">0</strong></div>
+          <div class="kpi-card"><span>Total Revenue</span><strong id="kpi-revenue">₹0</strong></div>
+          <div class="kpi-card"><span>Net Profit</span><strong id="kpi-profit">₹0</strong></div>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:17px;color:var(--choco);margin-bottom:8px;">Quick Counter Status</h3>
+          <p id="dash-summary-text" style="margin:0;font-size:13px;color:var(--muted);">
+            No sales, customers, or stock items recorded yet. Start fresh from the tabs above.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 2: CUSTOMERS & VISITS -->
+      <section id="tab-customers" class="owner-panel hidden">
+        <div class="grid-2" style="align-items:start;">
+          <div class="panel">
+            <h3 style="font-size:17px;color:var(--choco);margin-bottom:10px;">Register Customer</h3>
+            <form onsubmit="addCustomer(event)">
+              <div class="field">
+                <label for="cust-name">Full Name</label>
+                <input id="cust-name" type="text" required placeholder="e.g. Amit Kumar" class="input" />
+              </div>
+              <div class="field">
+                <label for="cust-phone">10-Digit Mobile</label>
+                <input id="cust-phone" type="tel" maxlength="10" pattern="[0-9]{10}" required placeholder="9876543210" class="input" />
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:12px;cursor:pointer;">
+                <input id="cust-first-visit" type="checkbox" checked /> Add 1st valid visit right now (1/day)
+              </label>
+              <button type="submit" class="btn btn-primary btn-full">Save Customer</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 style="font-size:17px;color:var(--choco);">Customer Directory</h3>
+              <button class="btn btn-soft btn-sm" onclick="toggleMaskAllMobiles()">Toggle Phones</button>
+            </div>
+            <div class="field">
+              <input id="cust-search" type="text" oninput="renderCustomers()" placeholder="Search by name or 10-digit mobile..." class="input" />
+            </div>
+            <div id="owner-customers-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRODUCTS / DESSERTS -->
+      <section id="tab-products" class="owner-panel hidden">
+        <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h3 style="font-size:18px;color:var(--choco);">Desserts &amp; Product Catalog</h3>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">Upload photos, set ₹99 price, edit tags &amp; descriptions.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
+        </div>
+        <div id="owner-products-grid" class="grid-2"></div>
+      </section>
+
+      <!-- TAB 4: SALES & PROFIT -->
+      <section id="tab-sales" class="owner-panel hidden">
+        <div class="grid-2" style="align-items:start;">
+          <div class="panel">
+            <h3 style="font-size:17px;color:var(--choco);margin-bottom:10px;">Record Sale</h3>
+            <form onsubmit="addSaleEntry(event)">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="sale-tubs">Tubs Sold</label>
+                  <input id="sale-tubs" type="number" min="1" value="1" required class="input" />
+                </div>
+                <div class="field">
+                  <label for="sale-amount">Amount (₹)</label>
+                  <input id="sale-amount" type="number" min="1" value="99" required class="input" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="sale-note">Note</label>
+                <input id="sale-note" type="text" placeholder="e.g. Friends Combo / Counter sale" class="input" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Add Sale</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3 style="font-size:17px;color:var(--choco);margin-bottom:10px;">Record Expense</h3>
+            <form onsubmit="addExpenseEntry(event)">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="exp-title">Expense Title</label>
+                  <input id="exp-title" type="text" required placeholder="e.g. Cream / Tubs" class="input" />
+                </div>
+                <div class="field">
+                  <label for="exp-amount">Amount (₹)</label>
+                  <input id="exp-amount" type="number" min="1" required placeholder="500" class="input" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-outline btn-full">Add Expense</button>
+            </form>
+          </div>
+        </div>
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <h3 style="font-size:17px;color:var(--choco);">Sales &amp; Profit Ledger</h3>
+            <div class="action-group">
+              <button class="btn btn-soft btn-sm" onclick="setSalesRange('daily', this)">Daily</button>
+              <button class="btn btn-soft btn-sm" onclick="setSalesRange('weekly', this)">Weekly</button>
+              <button class="btn btn-soft btn-sm" onclick="setSalesRange('monthly', this)">Monthly</button>
+            </div>
+          </div>
+          <div id="sales-ledger-summary" style="font-size:14px;font-weight:700;margin-bottom:12px;"></div>
+          <div id="sales-ledger-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: STOCK MANAGEMENT -->
+      <section id="tab-stock" class="owner-panel hidden">
+        <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h3 style="font-size:18px;color:var(--choco);">Ingredients &amp; Packaging Stock</h3>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">Adjust quantities with + / − and track low-stock alerts.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openStockModal()">+ Add Stock Item</button>
+        </div>
+        <div id="owner-stock-list" class="grid-2"></div>
+      </section>
+
+      <!-- TAB 6: WINNER & REVIEWS + AUDIT -->
+      <section id="tab-reviews" class="owner-panel hidden">
+        <div class="grid-2" style="align-items:start;">
+          <div class="panel">
+            <h3 style="font-size:17px;color:var(--choco);margin-bottom:10px;">Set Daily Lucky Winner</h3>
+            <form onsubmit="saveLuckyWinner(event)">
+              <div class="field">
+                <label for="winner-select">Select Customer</label>
+                <select id="winner-select" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="winner-prize">Prize</label>
+                <input id="winner-prize" type="text" placeholder="e.g. Free 200 ml Brownie Tub" class="input" />
+              </div>
+              <button type="submit" class="btn btn-gold btn-full">Publish Winner</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3 style="font-size:17px;color:var(--choco);margin-bottom:10px;">Review Moderation</h3>
+            <div id="owner-reviews-list"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:17px;color:var(--choco);margin-bottom:10px;">Audit Log</h3>
+          <div id="owner-audit-list" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: SETTINGS & SAFE RESET -->
+      <section id="tab-settings" class="owner-panel hidden">
+        <div class="panel">
+          <h3 style="font-size:18px;color:var(--choco);margin-bottom:12px;">Store Information, Socials &amp; PIN</h3>
+          <form onsubmit="saveSettings(event)">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="set-name">Store Name</label>
+                <input id="set-name" type="text" required class="input" />
+              </div>
+              <div class="field">
+                <label for="set-location">Location</label>
+                <input id="set-location" type="text" required class="input" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="set-address">Address / Landmark (Saharsa)</label>
+                <input id="set-address" type="text" placeholder="e.g. Gangjala Chowk, Saharsa, Bihar" class="input" />
+              </div>
+              <div class="field">
+                <label for="set-phone">Phone / WhatsApp</label>
+                <input id="set-phone" type="tel" placeholder="e.g. 9876543210" class="input" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="set-instagram">Instagram Handle / URL</label>
+                <input id="set-instagram" type="text" placeholder="@cocobelle.saharsa" class="input" />
+              </div>
+              <div class="field">
+                <label for="set-social">YouTube / Facebook Handle or URL</label>
+                <input id="set-social" type="text" placeholder="@cocobelle.saharsa or https://..." class="input" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="set-hours">Hours</label>
+                <input id="set-hours" type="text" required class="input" />
+              </div>
+              <div class="field">
+                <label for="set-pin">Owner PIN (4+ digits)</label>
+                <input id="set-pin" type="password" minlength="4" required class="input" />
+              </div>
+            </div>
+            <div class="action-group" style="margin-top:8px;">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+              <button type="button" class="btn btn-soft" onclick="exportBackupJson()">Export JSON</button>
+              <button type="button" class="btn btn-danger" onclick="openResetModal()">Reset All Store Data</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <nav class="owner-bottom-nav" aria-label="Mobile Owner Nav">
+      <button class="active" data-bnav="dashboard" onclick="switchOwnerTab('dashboard')">Home</button>
+      <button data-bnav="customers" onclick="switchOwnerTab('customers')">Customers</button>
+      <button data-bnav="products" onclick="switchOwnerTab('products')">Products</button>
+      <button data-bnav="settings" onclick="switchOwnerTab('settings')">Settings</button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       OWNER PIN LOGIN MODAL
+  ========================================================== -->
+  <div id="owner-login-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:380px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:20px;color:var(--choco);">Owner Login</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeOwnerLoginModal()">Close</button>
+      </div>
+      <form onsubmit="verifyOwnerPin(event)">
+        <div class="field">
+          <label for="owner-pin-input">Enter Owner PIN (Default: 1234)</label>
+          <input id="owner-pin-input" type="password" inputmode="numeric" required placeholder="••••" class="input" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Unlock Command Studio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADD / EDIT PRODUCT MODAL
+  ========================================================== -->
+  <div id="product-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="product-modal-title" style="font-size:20px;color:var(--choco);">Add / Edit Product</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeProductModal()">Close</button>
+      </div>
+      <form onsubmit="saveProduct(event)">
+        <input id="prod-id" type="hidden" />
+        <div class="preview-box">
+          <div id="prod-preview-thumb" class="preview-thumb">No Photo</div>
+          <div style="flex:1;min-width:0;">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="prod-file">Upload Photo (Device)</label>
+              <input id="prod-file" type="file" accept="image/*" onchange="handleProductFile(event)" class="input" style="padding:7px;" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="prod-url">Or Image URL</label>
+              <input id="prod-url" type="url" oninput="handleProductUrl()" placeholder="https://..." class="input" />
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="prod-name">Product Name</label>
+          <input id="prod-name" type="text" required placeholder="e.g. Classic Chocolate Brownie Tub" class="input" />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="prod-size">Size / Quantity</label>
+            <input id="prod-size" type="text" required placeholder="200 ml" class="input" />
+          </div>
+          <div class="field">
+            <label for="prod-price">Price (₹)</label>
+            <input id="prod-price" type="number" min="1" required placeholder="99" class="input" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="prod-tag">Tag / Badge</label>
+          <input id="prod-tag" type="text" placeholder="Bestseller" class="input" />
+        </div>
+        <div class="field">
+          <label for="prod-desc">Description / Details</label>
+          <textarea id="prod-desc" required placeholder="Describe taste, layers, and cocoa richness..." class="textarea"></textarea>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
+            <input id="prod-available" type="checkbox" checked /> Available on Storefront
+          </label>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearProductPhoto()">Remove Photo</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADD STOCK MODAL
+  ========================================================== -->
+  <div id="stock-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:420px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:20px;color:var(--choco);">Add Stock Item</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeStockModal()">Close</button>
+      </div>
+      <form onsubmit="saveStockItem(event)">
+        <div class="field">
+          <label for="stock-name">Item Name</label>
+          <input id="stock-name" type="text" required placeholder="e.g. Fresh Cream" class="input" />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="stock-qty">Quantity</label>
+            <input id="stock-qty" type="number" min="0" value="10" required class="input" />
+          </div>
+          <div class="field">
+            <label for="stock-unit">Unit</label>
+            <input id="stock-unit" type="text" required placeholder="tubs / kg" class="input" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="stock-low">Low Stock Alert At</label>
+          <input id="stock-low" type="number" min="0" value="5" required class="input" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Add Item</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RESET ALL STORE DATA CONFIRMATION MODAL
+  ========================================================== -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:400px;text-align:center;">
+      <h3 style="font-size:20px;color:var(--danger-ink);">Reset All Store Data?</h3>
+      <p style="font-size:13px;color:var(--muted);margin:8px 0 18px;">
+        This clears all customers, reviews, sales, expenses, stock, and audit logs. Your two 200 ml ₹99 product slots stay ready.
+      </p>
+      <div class="form-row-2">
+        <button class="btn btn-soft" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmResetAllData()">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC (LOCALSTORAGE PERSISTENCE)
+  ========================================================== -->
+  <script>
+    const STORAGE_KEY = 'cocobelle_app_state_v2';
+
+    function getCleanState() {
+      return {
+        settings: {
+          storeName: 'Cocobelle',
+          tagline: 'A Little Cup Of Happiness',
+          location: 'Saharsa, Bihar',
+          address: 'Near Station Road, Saharsa, Bihar',
+          phone: '',
+          instagram: '',
+          socialHandle: '',
+          hours: '11:00 AM – 9:30 PM',
+          pin: '1234',
+        },
+        products: [
+          {
+            id: 'P-1',
+            name: 'Classic Chocolate Brownie Tub',
+            size: '200 ml',
+            price: 99,
+            tag: 'Bestseller',
+            desc: 'Fudgy dark chocolate brownie cubes layered with silky cocoa ganache.',
+            image: '',
+            available: true,
+          },
+          {
+            id: 'P-2',
+            name: 'Choco Surprise Brownie Tub',
+            size: '200 ml',
+            price: 99,
+            tag: 'Customer Favorite',
+            desc: 'Gooey brownie with whipped fresh cream, crunch bites, and molten center.',
+            image: '',
+            available: true,
+          },
+        ],
+        offers: [
+          { id: 'OF-1', title: 'Friends Combo', subtitle: '2 Brownie Tubs @ ₹198', desc: 'Any two ₹99 Brownie Tubs together at the counter.', active: true },
+          { id: 'OF-2', title: 'Come Back Offer', subtitle: '₹20 Off Next Visit', desc: 'Return within 7 days of your last purchase for ₹20 off.', active: true },
+          { id: 'OF-3', title: '10-Visit Reward', subtitle: 'Free Surprise Gift', desc: 'Complete 10 verified visits (1/day) to unlock your gift.', active: true },
+        ],
+        customers: [],
+        reviews: [],
+        sales: [],
+        expenses: [],
+        stock: [],
+        auditLog: [],
+        luckyWinner: null,
+      };
+    }
+
+    function getLocalDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = getCleanState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        const base = getCleanState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          settings: { ...base.settings, ...(parsed.settings || {}) },
+          customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+          sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          stock: Array.isArray(parsed.stock) ? parsed.stock : [],
+          auditLog: Array.isArray(parsed.auditLog) ? parsed.auditLog : [],
+        };
+      } catch (err) {
+        return getCleanState();
+      }
+    }
+
+    let state = loadState();
+    let currentTab = 'dashboard';
+    let salesRange = 'daily';
+    let showAllPhones = false;
+    let draftProductImage = '';
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('Storage limit reached. Try a smaller image or URL.');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function logAudit(action) {
+      state.auditLog.unshift({ time: new Date().toLocaleString('en-IN'), action });
+      state.auditLog = state.auditLog.slice(0, 40);
+    }
+
+    function maskPhone(phone) {
+      if (showAllPhones) return phone;
+      const s = String(phone || '');
+      return s.length >= 4 ? `XXXXXX${s.slice(-4)}` : s;
+    }
+
+    function normalizeSocialUrl(value, platform) {
+      const raw = String(value || '').trim();
+      if (!raw) return '';
+      if (/^https?:\/\//i.test(raw)) return raw;
+      const handle = raw.replace(/^@/, '');
+      if (platform === 'instagram') return `https://instagram.com/${encodeURIComponent(handle)}`;
+      return `https://facebook.com/${encodeURIComponent(handle)}`;
+    }
+
+    function formatSocialLabel(value, fallback) {
+      const raw = String(value || '').trim();
+      if (!raw) return fallback;
+      if (/^https?:\/\//i.test(raw)) {
+        try {
+          const u = new URL(raw);
+          const clean = u.pathname.replace(/^\/+|\/+$/g, '');
+          return clean ? `@${clean}` : u.hostname;
+        } catch (err) {
+          return raw;
+        }
+      }
+      return raw.startsWith('@') ? raw : `@${raw}`;
+    }
+
+    /* ---------------- STOREFRONT RENDER ---------------- */
+    function renderStorefront() {
+      document.getElementById('hdr-store-name').textContent = state.settings.storeName;
+      document.getElementById('hdr-tagline').textContent = `${state.settings.tagline} • ${state.settings.location}`;
+      document.getElementById('ftr-store-name').textContent = state.settings.storeName;
+      document.getElementById('ftr-location').textContent = state.settings.location;
+      document.getElementById('ftr-hours').textContent = state.settings.hours;
+
+      const addressText = state.settings.address || state.settings.location;
+      const phoneDigits = String(state.settings.phone || '').replace(/[^0-9]/g, '');
+      document.getElementById('det-location').textContent = state.settings.location;
+      document.getElementById('det-address').textContent = addressText;
+      document.getElementById('det-hours').textContent = state.settings.hours;
+      document.getElementById('det-phone').textContent = state.settings.phone || 'Not set';
+      document.getElementById('ftr-address').textContent = addressText;
+      document.getElementById('ftr-phone').textContent = state.settings.phone ? ` • ${state.settings.phone}` : '';
+
+      const igUrl = normalizeSocialUrl(state.settings.instagram, 'instagram');
+      const socUrl = normalizeSocialUrl(state.settings.socialHandle, 'social');
+      const socialButtons = [];
+      if (igUrl) {
+        socialButtons.push(`<a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" href="${escapeHtml(igUrl)}">Instagram: ${escapeHtml(formatSocialLabel(state.settings.instagram, 'Instagram'))}</a>`);
+      }
+      if (socUrl) {
+        socialButtons.push(`<a class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer" href="${escapeHtml(socUrl)}">Social: ${escapeHtml(formatSocialLabel(state.settings.socialHandle, 'Page'))}</a>`);
+      }
+      if (phoneDigits) {
+        socialButtons.push(`<a class="btn btn-gold btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${encodeURIComponent(phoneDigits)}">WhatsApp</a>`);
+      }
+      const socialHtml = socialButtons.length
+        ? socialButtons.join('')
+        : `<span style="font-size:12px;color:var(--muted);">Add Instagram, Social handle, or WhatsApp in Owner Studio → Settings.</span>`;
+      document.getElementById('store-social-links').innerHTML = socialHtml;
+      document.getElementById('ftr-social-links').innerHTML = socialButtons.length ? socialButtons.join('') : '';
+
+      const dessertGrid = document.getElementById('storefront-desserts-grid');
+      const liveProducts = state.products.filter(p => p.available);
+      dessertGrid.innerHTML = liveProducts.length
+        ? liveProducts.map(p => `
+            <article class="card">
+              <div class="product-media">
+                ${p.tag ? `<span class="product-tag">${escapeHtml(p.tag)}</span>` : ''}
+                <span class="product-size">${escapeHtml(p.size)}</span>
+                ${p.image
+                  ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'" />`
+                  : `<div style="text-align:center;padding:16px;"><strong>${escapeHtml(p.size)}</strong><div style="font-size:12px;opacity:0.75;">Photo ready to upload</div></div>`
+                }
+              </div>
+              <div class="card-body">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+                  <h3 style="font-size:21px;color:var(--choco);">${escapeHtml(p.name)}</h3>
+                  <strong style="font-size:22px;color:var(--choco);">₹${Number(p.price)}</strong>
+                </div>
+                <p style="margin:10px 0 0;font-size:14px;color:var(--muted);">${escapeHtml(p.desc)}</p>
+              </div>
+            </article>
+          `).join('')
+        : `<div class="panel" style="grid-column:1/-1;text-align:center;">No desserts currently visible.</div>`;
+
+      const offersGrid = document.getElementById('storefront-offers-grid');
+      offersGrid.innerHTML = state.offers.filter(o => o.active).map(o => `
+        <div class="card">
+          <div class="card-body">
+            <span class="badge badge-ok">Active Offer</span>
+            <h3 style="font-size:20px;color:var(--choco);margin-top:10px;">${escapeHtml(o.title)}</h3>
+            <div style="font-size:14px;font-weight:700;color:var(--gold-dark);margin-top:3px;">${escapeHtml(o.subtitle)}</div>
+            <p style="font-size:13px;color:var(--muted);margin:8px 0 0;">${escapeHtml(o.desc)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const winnerName = document.getElementById('lucky-winner-name');
+      const winnerPrize = document.getElementById('lucky-winner-prize');
+      if (state.luckyWinner && state.luckyWinner.customerId) {
+        const cust = state.customers.find(c => c.id === state.luckyWinner.customerId);
+        winnerName.textContent = cust ? `${cust.name} (${cust.id})` : state.luckyWinner.customerId;
+        winnerPrize.textContent = state.luckyWinner.prize || 'Won today’s Cocobelle treat!';
+      } else {
+        winnerName.textContent = 'Not announced yet';
+        winnerPrize.textContent = 'Visit Cocobelle in Saharsa today to enter the daily draw!';
+      }
+
+      const reviewsEl = document.getElementById('storefront-reviews-list');
+      const approved = state.reviews.filter(r => r.status === 'approved');
+      reviewsEl.innerHTML = approved.length
+        ? approved.map(r => `
+            <div class="card" style="margin-bottom:12px;">
+              <div class="card-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="color:var(--gold-dark);">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</strong>
+                  <span class="badge badge-ok">Approved</span>
+                </div>
+                <p style="margin:8px 0;font-size:14px;">“${escapeHtml(r.message)}”</p>
+                <div style="font-size:12px;color:var(--muted);">— ${escapeHtml(r.name)}</div>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="panel" style="text-align:center;color:var(--muted);">No approved reviews yet.</div>`;
+    }
+
+    function lookupLoyaltyCard(e) {
+      e.preventDefault();
+      const phone = document.getElementById('loyalty-phone-input').value.trim();
+      const cust = state.customers.find(c => c.phone === phone);
+      const box = document.getElementById('loyalty-card-result');
+      if (!cust) {
+        box.innerHTML = `
+          <div style="font-size:12px;color:var(--gold-light);font-weight:700;">NOT FOUND</div>
+          <div class="font-display" style="font-size:21px;margin-top:4px;">No card linked</div>
+          <p style="font-size:13px;color:rgba(255,247,237,0.78);margin-top:6px;">Ask the Cocobelle counter in Saharsa to register your 10-digit number.</p>
+        `;
+        return;
+      }
+      const stampsHtml = Array.from({ length: 10 }, (_, i) =>
+        `<div class="stamp ${i < cust.cycleVisits ? 'done' : ''}">${i + 1}</div>`
+      ).join('');
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-size:12px;color:var(--gold-light);font-weight:700;">${escapeHtml(cust.id)}</div>
+            <div class="font-display" style="font-size:22px;">${escapeHtml(cust.name)}</div>
+          </div>
+          <span class="pill">${cust.giftReady ? 'Gift Ready!' : `${cust.cycleVisits}/10 Visits`}</span>
+        </div>
+        <div class="stamps">${stampsHtml}</div>
+        <div style="font-size:12px;color:rgba(255,247,237,0.82);">
+          Lifetime Visits: <strong>${cust.lifetimeVisits}</strong> • Gifts Claimed: <strong>${cust.giftsClaimed}</strong>
+        </div>
+      `;
+    }
+
+    function submitCustomerReview(e) {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const rating = Number(document.getElementById('rev-rating').value);
+      const message = document.getElementById('rev-message').value.trim();
+      state.reviews.unshift({
+        id: 'RV-' + Date.now(),
+        name,
+        rating,
+        message,
+        status: 'pending',
+        date: new Date().toLocaleDateString('en-IN'),
+      });
+      logAudit(`New pending review from ${name}`);
+      saveState();
+      e.target.reset();
+      showToast('Review submitted for Owner approval.');
+    }
+
+    /* ---------------- OWNER AUTH & SHELL ---------------- */
+    function openOwnerLoginModal() {
+      document.getElementById('owner-pin-input').value = '';
+      document.getElementById('owner-login-modal').classList.remove('hidden');
+    }
+
+    function closeOwnerLoginModal() {
+      document.getElementById('owner-login-modal').classList.add('hidden');
+    }
+
+    function verifyOwnerPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('owner-pin-input').value.trim();
+      if (pin !== state.settings.pin) {
+        showToast('Incorrect PIN. Default is 1234.');
+        return;
+      }
+      closeOwnerLoginModal();
+      document.getElementById('owner-studio').classList.remove('hidden');
+      switchOwnerTab('dashboard');
+      renderOwnerAll();
+      showToast('Owner Command Studio unlocked.');
+    }
+
+    function lockAndExitOwnerStudio() {
+      document.getElementById('owner-studio').classList.add('hidden');
+      showToast('Locked & exited Owner Studio.');
+    }
+
+    const TAB_META = {
+      dashboard: ['Dashboard', 'Clean local store operations'],
+      customers: ['Customers & Visits', 'Strict 1-visit-per-day loyalty & gift claims'],
+      products: ['Products / Desserts', 'Photos, ₹99 pricing & descriptions'],
+      sales: ['Sales & Profit', 'Daily, weekly & monthly ledger'],
+      stock: ['Stock Management', 'Ingredients & packaging alerts'],
+      reviews: ['Winner & Reviews', 'Moderation & counter audit log'],
+      settings: ['Settings & Reset', 'Store details, socials, PIN & safe reset'],
+    };
+
+    function switchOwnerTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.owner-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.owner-nav-btn, .mobile-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      document.querySelectorAll('.owner-bottom-nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.bnav === tab);
+      });
+
+      const [title, sub] = TAB_META[tab] || ['Dashboard', ''];
+      document.getElementById('owner-tab-title').textContent = title;
+      document.getElementById('owner-tab-sub').textContent = sub;
+      renderOwnerAll();
+    }
+
+    function renderOwnerAll() {
+      renderDashboard();
+      renderCustomers();
+      renderOwnerProducts();
+      renderSales();
+      renderStock();
+      renderWinnerAndReviews();
+      populateSettings();
+    }
+
+    /* ---------------- DASHBOARD ---------------- */
+    function renderDashboard() {
+      const tubs = state.sales.reduce((s, x) => s + Number(x.tubs || 0), 0);
+      const rev = state.sales.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const exp = state.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+      document.getElementById('kpi-customers').textContent = state.customers.length;
+      document.getElementById('kpi-tubs').textContent = tubs;
+      document.getElementById('kpi-revenue').textContent = `₹${rev}`;
+      document.getElementById('kpi-profit').textContent = `₹${rev - exp}`;
+
+      const lowStock = state.stock.filter(s => s.qty <= s.lowAt).length;
+      const pendingRev = state.reviews.filter(r => r.status === 'pending').length;
+      document.getElementById('dash-summary-text').textContent =
+        `Expenses: ₹${exp} • Low-stock items: ${lowStock} • Pending reviews: ${pendingRev}`;
+    }
+
+    /* ---------------- CUSTOMERS & STRICT 1/DAY VISITS ---------------- */
+    function addCustomer(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const firstVisit = document.getElementById('cust-first-visit').checked;
+      if (state.customers.some(c => c.phone === phone)) {
+        showToast('Mobile number already registered.');
+        return;
+      }
+      const today = getLocalDateKey();
+      state.customers.unshift({
+        id: 'CB-' + Math.floor(1000 + Math.random() * 9000),
+        name,
+        phone,
+        cycleVisits: firstVisit ? 1 : 0,
+        lifetimeVisits: firstVisit ? 1 : 0,
+        giftReady: false,
+        giftsClaimed: 0,
+        lastVisitDate: firstVisit ? today : '',
+      });
+      logAudit(`Registered customer ${name}`);
+      saveState();
+      e.target.reset();
+      renderOwnerAll();
+      showToast('Customer saved.');
+    }
+
+    function addVisit(id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c) return;
+      if (c.giftReady) {
+        showToast('Mark Surprise Gift as claimed first.');
+        return;
+      }
+      const today = getLocalDateKey();
+      if (c.lastVisitDate === today) {
+        showToast('Aaj ka visit stamp pehle hi lag chuka hai. Kal dobara aayein!');
+        return;
+      }
+      c.cycleVisits += 1;
+      c.lifetimeVisits += 1;
+      c.lastVisitDate = today;
+      if (c.cycleVisits >= 10) {
+        c.cycleVisits = 10;
+        c.giftReady = true;
+        showToast(`${c.name} unlocked Surprise Gift!`);
+      } else {
+        showToast(`+1 Visit for ${c.name}`);
+      }
+      logAudit(`+1 Visit: ${c.name}`);
+      saveState();
+      renderOwnerAll();
+    }
+
+    function reverseVisit(id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c || c.lifetimeVisits <= 0) return;
+      const today = getLocalDateKey();
+      const wasToday = c.lastVisitDate === today;
+      c.lifetimeVisits -= 1;
+      if (c.giftReady) {
+        c.giftReady = false;
+        c.cycleVisits = 9;
+      } else {
+        c.cycleVisits = Math.max(0, c.cycleVisits - 1);
+      }
+      if (wasToday) {
+        c.lastVisitDate = '';
+      }
+      logAudit(`Reversed visit: ${c.name}`);
+      saveState();
+      renderOwnerAll();
+      showToast('Visit reversed.');
+    }
+
+    function claimGift(id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c || !c.giftReady) return;
+      c.giftReady = false;
+      c.giftsClaimed += 1;
+      c.cycleVisits = 0;
+      logAudit(`Gift claimed: ${c.name}`);
+      saveState();
+      renderOwnerAll();
+      showToast('Surprise Gift claimed & cycle reset.');
+    }
+
+    function toggleMaskAllMobiles() {
+      showAllPhones = !showAllPhones;
+      renderCustomers();
+    }
+
+    function renderCustomers() {
+      const q = (document.getElementById('cust-search')?.value || '').trim().toLowerCase();
+      const today = getLocalDateKey();
+      const list = state.customers.filter(c =>
+        c.name.toLowerCase().includes(q) || c.phone.includes(q)
+      );
+      const container = document.getElementById('owner-customers-list');
+      container.innerHTML = list.length
+        ? list.map(c => {
+            const stampedToday = c.lastVisitDate === today;
+            return `
+              <div class="list-item">
+                <div>
+                  <strong>${escapeHtml(c.name)}</strong> <span class="badge badge-muted">${c.id}</span>
+                  ${stampedToday ? `<span class="badge badge-ok">Stamped Today</span>` : ''}
+                  <div style="font-size:12px;color:var(--muted);">
+                    Phone: ${maskPhone(c.phone)} • Cycle: ${c.cycleVisits}/10 • Lifetime: ${c.lifetimeVisits} • Gifts: ${c.giftsClaimed}
+                  </div>
+                </div>
+                <div class="action-group">
+                  ${c.giftReady
+                    ? `<button class="btn btn-gold btn-sm" onclick="claimGift('${c.id}')">Claim Gift</button>`
+                    : `<button class="btn btn-primary btn-sm" onclick="addVisit('${c.id}')">+1 Visit</button>`
+                  }
+                  <button class="btn btn-soft btn-sm" onclick="reverseVisit('${c.id}')">Reverse</button>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div style="font-size:13px;color:var(--muted);padding:12px 0;">No customers yet.</div>`;
+    }
+
+    /* ---------------- PRODUCTS / DESSERTS ---------------- */
+    function renderOwnerProducts() {
+      const grid = document.getElementById('owner-products-grid');
+      grid.innerHTML = state.products.map(p => `
+        <div class="card">
+          <div class="product-media" style="height:170px;">
+            ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" />` : `<span>No Photo</span>`}
+          </div>
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <div>
+                <strong>${escapeHtml(p.name)}</strong>
+                <div style="font-size:12px;color:var(--muted);">${escapeHtml(p.size)} • ₹${Number(p.price)}</div>
+              </div>
+              <span class="badge ${p.available ? 'badge-ok' : 'badge-muted'}">${p.available ? 'Live' : 'Hidden'}</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin:8px 0 12px;">${escapeHtml(p.desc)}</p>
+            <div class="action-group">
+              <button class="btn btn-primary btn-sm" onclick="openProductModal('${p.id}')">Edit / Photo</button>
+              <button class="btn btn-soft btn-sm" onclick="toggleProduct('${p.id}')">${p.available ? 'Hide' : 'Show'}</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProductModal(id = null) {
+      const p = id ? state.products.find(x => x.id === id) : null;
+      document.getElementById('product-modal-title').textContent = p ? 'Edit Product' : 'Add Product';
+      document.getElementById('prod-id').value = p ? p.id : '';
+      document.getElementById('prod-name').value = p ? p.name : '';
+      document.getElementById('prod-size').value = p ? p.size : '200 ml';
+      document.getElementById('prod-price').value = p ? p.price : 99;
+      document.getElementById('prod-tag').value = p ? p.tag : '';
+      document.getElementById('prod-desc').value = p ? p.desc : '';
+      document.getElementById('prod-available').checked = p ? p.available : true;
+      document.getElementById('prod-file').value = '';
+      draftProductImage = p ? p.image : '';
+      document.getElementById('prod-url').value = draftProductImage.startsWith('http') ? draftProductImage : '';
+      renderProductPreview();
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function renderProductPreview() {
+      const el = document.getElementById('prod-preview-thumb');
+      el.innerHTML = draftProductImage ? `<img src="${draftProductImage}" alt="Preview" />` : 'No Photo';
+    }
+
+    function handleProductFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        draftProductImage = ev.target.result;
+        document.getElementById('prod-url').value = '';
+        renderProductPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleProductUrl() {
+      draftProductImage = document.getElementById('prod-url').value.trim();
+      renderProductPreview();
+    }
+
+    function clearProductPhoto() {
+      draftProductImage = '';
+      document.getElementById('prod-file').value = '';
+      document.getElementById('prod-url').value = '';
+      renderProductPreview();
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('prod-id').value;
+      const payload = {
+        name: document.getElementById('prod-name').value.trim(),
+        size: document.getElementById('prod-size').value.trim(),
+        price: Number(document.getElementById('prod-price').value),
+        tag: document.getElementById('prod-tag').value.trim(),
+        desc: document.getElementById('prod-desc').value.trim(),
+        image: draftProductImage,
+        available: document.getElementById('prod-available').checked,
+      };
+      if (id) {
+        const idx = state.products.findIndex(x => x.id === id);
+        if (idx !== -1) state.products[idx] = { ...state.products[idx], ...payload };
+        logAudit(`Updated product ${payload.name}`);
+      } else {
+        state.products.push({ id: 'P-' + Date.now(), ...payload });
+        logAudit(`Added product ${payload.name}`);
+      }
+      saveState();
+      closeProductModal();
+      renderStorefront();
+      renderOwnerProducts();
+      showToast('Product saved.');
+    }
+
+    function toggleProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.available = !p.available;
+      saveState();
+      renderStorefront();
+      renderOwnerProducts();
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      saveState();
+      renderStorefront();
+      renderOwnerProducts();
+      showToast('Product deleted.');
+    }
+
+    /* ---------------- SALES & EXPENSES ---------------- */
+    function setSalesRange(range, btn) {
+      salesRange = range;
+      renderSales();
+      if (btn) showToast(`Showing ${range} ledger.`);
+    }
+
+    function addSaleEntry(e) {
+      e.preventDefault();
+      const tubs = Number(document.getElementById('sale-tubs').value);
+      const amount = Number(document.getElementById('sale-amount').value);
+      const note = document.getElementById('sale-note').value.trim() || 'Counter Sale';
+      state.sales.unshift({ id: 'SL-' + Date.now(), tubs, amount, note, ts: Date.now() });
+      logAudit(`Sale: ${tubs} tubs (₹${amount})`);
+      saveState();
+      e.target.reset();
+      document.getElementById('sale-tubs').value = 1;
+      document.getElementById('sale-amount').value = 99;
+      renderOwnerAll();
+      showToast('Sale recorded.');
+    }
+
+    function addExpenseEntry(e) {
+      e.preventDefault();
+      const title = document.getElementById('exp-title').value.trim();
+      const amount = Number(document.getElementById('exp-amount').value);
+      state.expenses.unshift({ id: 'EX-' + Date.now(), title, amount, ts: Date.now() });
+      logAudit(`Expense: ${title} (₹${amount})`);
+      saveState();
+      e.target.reset();
+      renderOwnerAll();
+      showToast('Expense recorded.');
+    }
+
+    function renderSales() {
+      const days = salesRange === 'daily' ? 1 : salesRange === 'weekly' ? 7 : 30;
+      const cutoff = Date.now() - days * 86400000;
+      const sales = state.sales.filter(s => s.ts >= cutoff);
+      const exps = state.expenses.filter(x => x.ts >= cutoff);
+      const sSum = sales.reduce((a, b) => a + b.amount, 0);
+      const eSum = exps.reduce((a, b) => a + b.amount, 0);
+      document.getElementById('sales-ledger-summary').textContent =
+        `${salesRange.toUpperCase()} — Revenue: ₹${sSum} | Expenses: ₹${eSum} | Net: ₹${sSum - eSum}`;
+
+      const rows = [
+        ...sales.map(s => `<div class="list-item"><div><strong>Sale: ${escapeHtml(s.note)}</strong><div style="font-size:12px;color:var(--muted);">${s.tubs} tubs</div></div><span class="badge badge-ok">+₹${s.amount}</span></div>`),
+        ...exps.map(x => `<div class="list-item"><div><strong>Expense: ${escapeHtml(x.title)}</strong></div><span class="badge badge-warn">-₹${x.amount}</span></div>`),
+      ];
+      document.getElementById('sales-ledger-list').innerHTML = rows.length
+        ? rows.join('')
+        : `<div style="font-size:13px;color:var(--muted);">No entries in this period.</div>`;
+    }
+
+    /* ---------------- STOCK ---------------- */
+    function openStockModal() {
+      document.getElementById('stock-modal').classList.remove('hidden');
+    }
+
+    function closeStockModal() {
+      document.getElementById('stock-modal').classList.add('hidden');
+    }
+
+    function saveStockItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('stock-name').value.trim();
+      const qty = Math.max(0, Number(document.getElementById('stock-qty').value));
+      const unit = document.getElementById('stock-unit').value.trim();
+      const lowAt = Math.max(0, Number(document.getElementById('stock-low').value));
+      state.stock.push({ id: 'ST-' + Date.now(), name, qty, unit, lowAt });
+      logAudit(`Added stock ${name}`);
+      saveState();
+      closeStockModal();
+      e.target.reset();
+      renderOwnerAll();
+      showToast('Stock item added.');
+    }
+
+    function adjustStock(id, delta) {
+      const item = state.stock.find(s => s.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, item.qty + delta);
+      saveState();
+      renderOwnerAll();
+    }
+
+    function renderStock() {
+      const el = document.getElementById('owner-stock-list');
+      el.innerHTML = state.stock.length
+        ? state.stock.map(s => {
+            const low = s.qty <= s.lowAt;
+            return `
+              <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:0;">
+                <div>
+                  <strong>${escapeHtml(s.name)}</strong>
+                  <div style="font-size:13px;color:var(--muted);">${s.qty} ${escapeHtml(s.unit)}</div>
+                  <span class="badge ${low ? 'badge-warn' : 'badge-ok'}">${low ? 'Low Stock' : 'OK'}</span>
+                </div>
+                <div class="action-group">
+                  <button class="btn btn-soft btn-sm" onclick="adjustStock('${s.id}', -1)">−</button>
+                  <button class="btn btn-primary btn-sm" onclick="adjustStock('${s.id}', 1)">+</button>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="panel" style="grid-column:1/-1;color:var(--muted);font-size:13px;">No stock items yet.</div>`;
+    }
+
+    /* ---------------- WINNER, REVIEWS & AUDIT ---------------- */
+    function renderWinnerAndReviews() {
+      const sel = document.getElementById('winner-select');
+      sel.innerHTML = state.customers.length
+        ? `<option value="">-- Select Customer --</option>` + state.customers.map(c =>
+            `<option value="${c.id}" ${state.luckyWinner?.customerId === c.id ? 'selected' : ''}>${escapeHtml(c.name)} (${c.id})</option>`
+          ).join('')
+        : `<option value="">Register a customer first</option>`;
+      document.getElementById('winner-prize').value = state.luckyWinner?.prize || '';
+
+      const revEl = document.getElementById('owner-reviews-list');
+      revEl.innerHTML = state.reviews.length
+        ? state.reviews.map(r => `
+            <div class="list-item">
+              <div>
+                <strong>${escapeHtml(r.name)}</strong> (${r.rating}★) <span class="badge ${r.status === 'approved' ? 'badge-ok' : 'badge-warn'}">${r.status}</span>
+                <div style="font-size:13px;margin-top:4px;">${escapeHtml(r.message)}</div>
+              </div>
+              <div class="action-group">
+                <button class="btn btn-success btn-sm" onclick="setReviewStatus('${r.id}','approved')">Approve</button>
+                <button class="btn btn-danger btn-sm" onclick="setReviewStatus('${r.id}','rejected')">Reject</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div style="font-size:13px;color:var(--muted);">No reviews submitted yet.</div>`;
+
+      const auditEl = document.getElementById('owner-audit-list');
+      auditEl.innerHTML = state.auditLog.length
+        ? state.auditLog.map(a => `<div style="padding:4px 0;border-bottom:1px solid var(--border);">${escapeHtml(a.time)} — ${escapeHtml(a.action)}</div>`).join('')
+        : 'No audit entries yet.';
+    }
+
+    function saveLuckyWinner(e) {
+      e.preventDefault();
+      const customerId = document.getElementById('winner-select').value;
+      if (!customerId) {
+        showToast('Select a registered customer first.');
+        return;
+      }
+      state.luckyWinner = { customerId, prize: document.getElementById('winner-prize').value.trim() };
+      logAudit(`Set lucky winner ${customerId}`);
+      saveState();
+      renderStorefront();
+      showToast('Lucky Winner published.');
+    }
+
+    function setReviewStatus(id, status) {
+      const r = state.reviews.find(x => x.id === id);
+      if (!r) return;
+      r.status = status;
+      logAudit(`Review ${id} -> ${status}`);
+      saveState();
+      renderStorefront();
+      renderWinnerAndReviews();
+    }
+
+    /* ---------------- SETTINGS & SAFE RESET ---------------- */
+    function populateSettings() {
+      document.getElementById('set-name').value = state.settings.storeName;
+      document.getElementById('set-location').value = state.settings.location;
+      document.getElementById('set-address').value = state.settings.address || '';
+      document.getElementById('set-phone').value = state.settings.phone || '';
+      document.getElementById('set-instagram').value = state.settings.instagram || '';
+      document.getElementById('set-social').value = state.settings.socialHandle || '';
+      document.getElementById('set-hours').value = state.settings.hours;
+      document.getElementById('set-pin').value = state.settings.pin;
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      state.settings.storeName = document.getElementById('set-name').value.trim();
+      state.settings.location = document.getElementById('set-location').value.trim();
+      state.settings.address = document.getElementById('set-address').value.trim();
+      state.settings.phone = document.getElementById('set-phone').value.trim();
+      state.settings.instagram = document.getElementById('set-instagram').value.trim();
+      state.settings.socialHandle = document.getElementById('set-social').value.trim();
+      state.settings.hours = document.getElementById('set-hours').value.trim();
+      state.settings.pin = document.getElementById('set-pin').value.trim();
+      logAudit('Updated store settings');
+      saveState();
+      renderStorefront();
+      showToast('Settings saved.');
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cocobelle-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded.');
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetAllData() {
+      state = getCleanState();
+      saveState();
+      closeResetModal();
+      renderStorefront();
+      renderOwnerAll();
+      showToast('All store data reset to clean state.');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', renderStorefront);
+  </script>
+</body>
+</html>
